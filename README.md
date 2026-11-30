@@ -20,8 +20,14 @@ data/funds.json         aggregated, rounded figures behind the page
 scripts/refresh.py      reads the chains, gates the read, writes data/funds.json and index.html
 scripts/template.html   the page layout (KPK factsheet style); edit this, not index.html
 assets/                 KPK logo, chain and token marks
-.github/workflows/      refresh.yml: runs the script hourly and on demand, commits if changed
+.github/workflows/      refresh.yml: runs the script on each trigger, commits if changed
+deploy/box-tick.sh      the hourly trigger (cron on KPK's OCI box)
 ```
+
+**Cadence.** GitHub's own hourly schedule slips to every ~9 hours on this repo, so a cron job on KPK's
+server force-pushes one empty commit on top of `main` to the `refresh-tick` branch at :05 every hour, using a
+deploy key for this repo only. That push starts the workflow, which builds from `main` and commits there.
+The schedule stays as a fallback.
 
 Sources: dYdX Chain and Osmosis REST (balances, delegations, unbonding, unclaimed rewards), the dYdX
 indexer, Ethereum and Arbitrum public RPCs (token balances; the Morpho vault at its own share price),
