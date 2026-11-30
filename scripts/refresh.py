@@ -70,6 +70,9 @@ def redact(text: str) -> str:
     return _ADDR_RE.sub("<address>", text)
 
 
+WALLET_NAME = {"buyback": "Buyback wallet", "staking": "Staking wallet", "rewards": "Rewards wallet"}   # role -> public name; other roles fold into "Other wallets"
+
+
 class ReadError(RuntimeError):
     pass
 
@@ -160,12 +163,14 @@ def read_dydx(addrs: dict) -> dict:
     vals = rest(DYDX_REST, "/cosmos/staking/v1beta1/validators?pagination.limit=300", "validators")["validators"]
     moniker = {v["operator_address"]: v["description"]["moniker"].strip() for v in vals}
     status = {v["operator_address"]: v["status"] for v in vals}
-    out = {"usdc": 0.0, "dydx_liquid": 0.0, "delegations": {}, "unbonding": 0.0,
-           "rew_usdc": 0.0, "rew_dydx": 0.0, "trading_equity": 0.0}
-    for a in addrs.values():
+    out = {"usdc_buyback": 0.0, "usdc_staking": 0.0, "dydx_liquid": 0.0, "delegations": {}, "unbonding": 0.0,
+           "rew_usdc": 0.0, "rew_dydx": 0.0, "trading_equity": 0.0, "usdc_by_wallet": {}}
+    for role, a in addrs.items():
         bals = rest(DYDX_REST, f"/cosmos/bank/v1beta1/balances/{a}?pagination.limit=200", "dYdX balances")["balances"]
         b = {x["denom"]: int(x["amount"]) for x in bals}
-        out["usdc"] += b.get(USDC_IBC, 0) / 1e6
+        out["usdc_buyback" if role == "buyback" else "usdc_staking"] += b.get(USDC_IBC, 0) / 1e6
+        wal = out["usdc_by_wallet"].setdefault(WALLET_NAME.get(role, "Other wallets"), {"held": 0.0, "unclaimed": 0.0})
+        wal["held"] += b.get(USDC_IBC, 0) / 1e6
         out["dydx_liquid"] += b.get("adydx", 0) / 1e18
         dels = rest(DYDX_REST, f"/cosmos/staking/v1beta1/delegations/{a}?pagination.limit=200",
                     "dYdX delegations")["delegation_responses"]
@@ -184,6 +189,7 @@ def read_dydx(addrs: dict) -> dict:
         for c in rw.get("total", []):
             if c["denom"] == USDC_IBC:
                 out["rew_usdc"] += float(c["amount"]) / 1e6
+                wal["unclaimed"] += float(c["amount"]) / 1e6
             elif c["denom"] == "adydx":
                 out["rew_dydx"] += float(c["amount"]) / 1e18
         try:
@@ -239,7 +245,8 @@ def aggregate(raw: dict) -> dict:
          {"DYDX": (staked + d["unbonding"]) * px["DYDX"]}),
         ("rewards", "dYdX Chain", "Staking Programme", None,
          {"USDC": d["rew_usdc"] * px["USDC"], "DYDX": d["rew_dydx"] * px["DYDX"]}),
-        ("buyback_usdc", "dYdX Chain", "Buyback wallet", "USDC on dYdX Chain", {"USDC": d["usdc"] * px["USDC"]}),
+        ("buyback_usdc", "dYdX Chain", "Buyback wallet", "USDC on dYdX Chain", {"USDC": d["usdc_buyback"] * px["USDC"]}),
+        ("staking_usdc", "dYdX Chain", "Rewards wallet", "Claimed rewards, not yet swept", {"USDC": d["usdc_staking"] * px["USDC"]}),
         ("trading", "dYdX Chain", "dYdX exchange", "Trading account equity", {"USDC": d["trading_equity"]}),
         ("morpho", "Ethereum", "Morpho", "KPK USDC Prime Vault", {"USDC": e["MORPHO_KPK_USDC"] * px["USDC"]}),
         ("usdy", "Ethereum", "Ondo Finance", "US Dollar Yield (USDY)", {"USDY": e["USDY"] * px["USDY"]}),
@@ -266,6 +273,9 @@ def aggregate(raw: dict) -> dict:
         "small_balances_usd": r_usd(small),
         "staking": {"delegated_dydx": round(staked, -4), "unbonding_dydx": round(d["unbonding"], -4),
                     "rewards_usdc": r_usd(d["rew_usdc"]), "validators": vals},
+        "dydx_usdc_total": r_usd(sum(v["held"] + v["unclaimed"] for v in d["usdc_by_wallet"].values()) + d["trading_equity"]),
+        "dydx_usdc_by_wallet": {k: {"held": r_usd(v["held"]), "unclaimed": r_usd(v["unclaimed"])}
+                                for k, v in d["usdc_by_wallet"].items() if v["held"] + v["unclaimed"] >= 1},
     }
 
 
@@ -298,7 +308,8 @@ CHAIN_ORDER = ["dYdX Chain", "Ethereum", "Arbitrum"]
 ASSET_ORDER = ["DYDX", "USDC", "USDY", "USDT"]
 STABLE_NOTE = {
     "usdy": ("usdy", "Ondo USDY", "Tokenised short-term US Treasuries and bank deposits"),
-    "buyback_usdc": ("usdc", "USDC, Buyback wallet", "Source of the DYDX buyback budget"),
+    "buyback_usdc": ("usdc", "USDC, Buyback wallet", "Ecosystem fees accrued since the last sweep; funds the DYDX buyback"),
+    "staking_usdc": ("usdc", "USDC, Rewards wallet", "Staking rewards claimed since the last sweep"),
     "morpho": ("usdc", "KPK USDC Prime Vault (Morpho)", "USDC lending vault curated by KPK"),
     "arb_vault": ("usdt", "Stablecoins, Buyback Vault", "Buyback budget held on Arbitrum"),
     "eth_wallet": ("usdc", "Stablecoins, Staking Vault wallet", "Held in the wallet, not deployed"),
@@ -429,7 +440,7 @@ def render(f: dict) -> str:
 
     # ---- stablecoin table ----
     srows, stot = "", 0.0
-    order = ["usdy", "buyback_usdc", "morpho", "arb_vault", "eth_wallet", "trading", "rewards"]
+    order = ["usdy", "morpho", "buyback_usdc", "staking_usdc", "rewards", "arb_vault", "eth_wallet", "trading"]
     byid = {p["id"]: p for p in f["positions"]}
     for k in order:
         if k not in byid:
@@ -443,6 +454,19 @@ def render(f: dict) -> str:
     srows += (f'<tr class="tot"><td>Total, RWA and stablecoins</td><td></td><td class="r num">{m(stot)}</td>'
               f'<td class="r num">{pct(stot)}</td></tr>')
 
+    wallets = f.get("dydx_usdc_by_wallet", {})
+    order_w = ["Buyback wallet", "Staking wallet", "Rewards wallet", "Other wallets"]
+    tr = sum(p["assets"].get("USDC", 0) for p in f["positions"] if p["id"] == "trading")
+    dydx_usdc_total = f.get("dydx_usdc_total", sum(v["held"] + v["unclaimed"] for v in wallets.values()) + tr)
+    bits = []
+    for n in order_w:
+        if n in wallets:
+            v = wallets[n]
+            note = (" unclaimed" if not v["held"] else f" incl. {m(v['unclaimed'])} unclaimed") if v["unclaimed"] >= 1000 else ""
+            bits.append(f"{n} {m(v['held'] + v['unclaimed'])}{note}")
+    if tr:
+        bits.append(f"trading account {m(tr)}")
+    dydx_usdc = f"{m(dydx_usdc_total)}: " + "; ".join(bits) if dydx_usdc_total else "None"
     by_chain = ", ".join(f"{c} {pct(chains[c], 0 if chains[c] / total >= 0.1 else 1)}" for c in CHAIN_ORDER if chains[c] > 0)
     taken = dt.datetime.fromisoformat(f["updated_utc"].replace("Z", "+00:00"))
     top = vals[0] if vals else {"name": "n/a", "dydx": 0}
@@ -454,7 +478,7 @@ def render(f: dict) -> str:
         "{{STAKED_M}}": f"{staked / 1e6:.2f}m", "{{STAKED_USD}}": m(staked * P["DYDX"]), "{{N_VAL}}": str(n_val),
         "{{VAL_STATUS}}": val_status, "{{UNBONDING}}": unbonding,
         "{{TOP_VAL}}": html.escape(top["name"]), "{{TOP_SHARE}}": f"{100 * top['dydx'] / max(staked, 1):.1f}%",
-        "{{SANKEY}}": sankey, "{{VROWS}}": vrows, "{{SROWS}}": srows, "{{BY_CHAIN}}": by_chain,
+        "{{SANKEY}}": sankey, "{{VROWS}}": vrows, "{{SROWS}}": srows, "{{BY_CHAIN}}": by_chain, "{{DYDX_USDC}}": dydx_usdc,
         "{{PX_DYDX}}": f"${P['DYDX']:.4f}",
         "{{PX_DYDX_BN}}": f"${P['binance_dydxusdt']:.4f}" if P.get("binance_dydxusdt") else "unavailable",
         "{{PX_USDY}}": f"${P['USDY']:.4f}", "{{HEIGHT}}": f"{int(f['dydx_height']):,}",
