@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-04T03:05:34Z",
- "dydx_height": 116477849,
+ "updated_utc": "2026-12-04T04:05:19Z",
+ "dydx_height": 116483713,
  "prices": {
-  "DYDX": 0.067399,
-  "USDY": 1.154558,
-  "USDC": 0.999045,
-  "USDT": 0.998573,
-  "ETH": 1589.937807,
-  "OSMO": 0.026158,
+  "DYDX": 0.067394,
+  "USDY": 1.154677,
+  "USDC": 0.999095,
+  "USDT": 0.998631,
+  "ETH": 1588.006788,
+  "OSMO": 0.026411,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.06779
+  "binance_dydxusdt": 0.06753
  },
  "positions": [
   {
