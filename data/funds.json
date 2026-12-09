@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-09T11:05:21Z",
- "dydx_height": 117225502,
+ "updated_utc": "2026-12-09T12:05:24Z",
+ "dydx_height": 117231440,
  "prices": {
-  "DYDX": 0.052357,
-  "USDY": 1.155226,
-  "USDC": 0.999805,
-  "USDT": 0.999633,
-  "ETH": 1447.125911,
-  "OSMO": 0.024233,
+  "DYDX": 0.052131,
+  "USDY": 1.155818,
+  "USDC": 0.999952,
+  "USDT": 0.999809,
+  "ETH": 1441.44668,
+  "OSMO": 0.024257,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05236
+  "binance_dydxusdt": 0.05202
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5276000.0
+    "DYDX": 5253000.0
    }
   },
   {
@@ -37,7 +37,7 @@
    "venue": "Buyback wallet",
    "venue_sub": "USDC on dYdX Chain",
    "assets": {
-    "USDC": 128000.0
+    "USDC": 129000.0
    }
   },
   {
@@ -64,7 +64,7 @@
    "venue": "Ondo Finance",
    "venue_sub": "US Dollar Yield (USDY)",
    "assets": {
-    "USDY": 3543000.0
+    "USDY": 3545000.0
    }
   },
   {
@@ -136,7 +136,7 @@
    {
     "name": "AutoStake  Slash Protected",
     "dydx": 5590000.0,
-    "active": false
+    "active": true
    },
    {
     "name": "Enigma",
@@ -200,8 +200,8 @@
    "unclaimed": 220.0
   },
   "Buyback wallet": {
-   "held": 128000.0,
-   "unclaimed": 3890.0
+   "held": 129000.0,
+   "unclaimed": 3910.0
   }
  }
 }
