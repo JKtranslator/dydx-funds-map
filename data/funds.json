@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-11T20:56:55Z",
- "dydx_height": 117558747,
+ "updated_utc": "2026-12-11T21:05:23Z",
+ "dydx_height": 117559581,
  "prices": {
-  "DYDX": 0.053307,
-  "USDY": 1.155768,
-  "USDC": 0.999736,
-  "USDT": 0.999506,
-  "ETH": 1437.491496,
-  "OSMO": 0.024479,
+  "DYDX": 0.053399,
+  "USDY": 1.154483,
+  "USDC": 0.999753,
+  "USDT": 0.999532,
+  "ETH": 1436.48686,
+  "OSMO": 0.024614,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05348
+  "binance_dydxusdt": 0.05346
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5371000.0
+    "DYDX": 5381000.0
    }
   },
   {
@@ -64,7 +64,7 @@
    "venue": "Ondo Finance",
    "venue_sub": "US Dollar Yield (USDY)",
    "assets": {
-    "USDY": 3545000.0
+    "USDY": 3541000.0
    }
   },
   {
