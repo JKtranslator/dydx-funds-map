@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-12T02:05:21Z",
- "dydx_height": 117589014,
+ "updated_utc": "2026-12-12T03:05:28Z",
+ "dydx_height": 117594902,
  "prices": {
-  "DYDX": 0.053705,
-  "USDY": 1.155604,
-  "USDC": 0.999846,
-  "USDT": 0.999482,
-  "ETH": 1458.161875,
-  "OSMO": 0.024362,
+  "DYDX": 0.053752,
+  "USDY": 1.155567,
+  "USDC": 0.999817,
+  "USDT": 0.999559,
+  "ETH": 1455.27719,
+  "OSMO": 0.024534,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05371
+  "binance_dydxusdt": 0.05388
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5411000.0
+    "DYDX": 5416000.0
    }
   },
   {
