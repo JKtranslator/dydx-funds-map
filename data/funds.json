@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-13T16:05:20Z",
- "dydx_height": 117813416,
+ "updated_utc": "2026-12-13T17:05:29Z",
+ "dydx_height": 117819561,
  "prices": {
-  "DYDX": 0.054642,
-  "USDY": 1.155496,
-  "USDC": 0.999723,
-  "USDT": 0.999518,
-  "ETH": 1478.409781,
-  "OSMO": 0.023887,
+  "DYDX": 0.054146,
+  "USDY": 1.155484,
+  "USDC": 0.999724,
+  "USDT": 0.999511,
+  "ETH": 1467.872287,
+  "OSMO": 0.023906,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05463
+  "binance_dydxusdt": 0.05433
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5506000.0
+    "DYDX": 5456000.0
    }
   },
   {
@@ -161,7 +161,7 @@
    {
     "name": "polkachu.com",
     "dydx": 3540000.0,
-    "active": false
+    "active": true
    },
    {
     "name": "Ledger by Meria",
