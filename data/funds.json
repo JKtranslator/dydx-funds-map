@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-19T05:05:22Z",
- "dydx_height": 118607131,
+ "updated_utc": "2026-12-19T06:05:24Z",
+ "dydx_height": 118611716,
  "prices": {
-  "DYDX": 0.056245,
-  "USDY": 1.15592,
-  "USDC": 0.999632,
-  "USDT": 0.999241,
-  "ETH": 1557.07913,
-  "OSMO": 0.023652,
+  "DYDX": 0.056214,
+  "USDY": 1.155844,
+  "USDC": 0.999645,
+  "USDT": 0.999249,
+  "ETH": 1565.79354,
+  "OSMO": 0.023651,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05634
+  "binance_dydxusdt": 0.0562
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5667000.0
+    "DYDX": 5664000.0
    }
   },
   {
@@ -136,7 +136,7 @@
    {
     "name": "AutoStake  Slash Protected",
     "dydx": 5590000.0,
-    "active": false
+    "active": true
    },
    {
     "name": "Enigma",
