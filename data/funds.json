@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-21T13:05:46Z",
- "dydx_height": 118948905,
+ "updated_utc": "2026-12-21T14:05:28Z",
+ "dydx_height": 118954516,
  "prices": {
-  "DYDX": 0.052175,
-  "USDY": 1.156956,
-  "USDC": 0.999743,
-  "USDT": 0.999432,
-  "ETH": 1489.336834,
-  "OSMO": 0.021783,
+  "DYDX": 0.051906,
+  "USDY": 1.156135,
+  "USDC": 0.999683,
+  "USDT": 0.999426,
+  "ETH": 1491.456088,
+  "OSMO": 0.021746,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05226
+  "binance_dydxusdt": 0.052
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5257000.0
+    "DYDX": 5230000.0
    }
   },
   {
@@ -37,7 +37,7 @@
    "venue": "Buyback wallet",
    "venue_sub": "USDC on dYdX Chain",
    "assets": {
-    "USDC": 22000.0
+    "USDC": 23000.0
    }
   },
   {
@@ -55,7 +55,7 @@
    "venue": "Morpho",
    "venue_sub": "KPK USDC Prime Vault",
    "assets": {
-    "USDC": 1343000.0
+    "USDC": 1342000.0
    }
   },
   {
@@ -64,7 +64,7 @@
    "venue": "Ondo Finance",
    "venue_sub": "US Dollar Yield (USDY)",
    "assets": {
-    "USDY": 3548000.0
+    "USDY": 3546000.0
    }
   },
   {
@@ -200,8 +200,8 @@
    "unclaimed": 240.0
   },
   "Buyback wallet": {
-   "held": 22000.0,
-   "unclaimed": 4520.0
+   "held": 23000.0,
+   "unclaimed": 4530.0
   }
  }
 }
