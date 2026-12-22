@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-22T21:59:44Z",
- "dydx_height": 119087270,
+ "updated_utc": "2026-12-22T22:05:28Z",
+ "dydx_height": 119087638,
  "prices": {
-  "DYDX": 0.054428,
-  "USDY": 1.157357,
-  "USDC": 0.999608,
-  "USDT": 0.99912,
-  "ETH": 1547.959876,
-  "OSMO": 0.022845,
+  "DYDX": 0.054585,
+  "USDY": 1.157305,
+  "USDC": 0.999579,
+  "USDT": 0.999131,
+  "ETH": 1554.475358,
+  "OSMO": 0.022844,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05446
+  "binance_dydxusdt": 0.05468
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5484000.0
+    "DYDX": 5500000.0
    }
   },
   {
@@ -55,7 +55,7 @@
    "venue": "Morpho",
    "venue_sub": "KPK USDC Prime Vault",
    "assets": {
-    "USDC": 1343000.0
+    "USDC": 1342000.0
    }
   },
   {
