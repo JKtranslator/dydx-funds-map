@@ -1,15 +1,15 @@
 {
- "updated_utc": "2026-12-24T15:05:27Z",
- "dydx_height": 119245662,
+ "updated_utc": "2026-12-24T16:05:29Z",
+ "dydx_height": 119249656,
  "prices": {
-  "DYDX": 0.055462,
-  "USDY": 1.157321,
-  "USDC": 0.999721,
-  "USDT": 0.999243,
-  "ETH": 1579.057824,
-  "OSMO": 0.022778,
+  "DYDX": 0.055358,
+  "USDY": 1.157571,
+  "USDC": 0.999677,
+  "USDT": 0.999361,
+  "ETH": 1577.548151,
+  "OSMO": 0.022942,
   "source": "CoinGecko",
-  "binance_dydxusdt": 0.05556
+  "binance_dydxusdt": 0.05532
  },
  "positions": [
   {
@@ -18,7 +18,7 @@
    "venue": "Staking Programme",
    "venue_sub": null,
    "assets": {
-    "DYDX": 5588000.0
+    "DYDX": 5578000.0
    }
   },
   {
@@ -37,7 +37,7 @@
    "venue": "Buyback wallet",
    "venue_sub": "USDC on dYdX Chain",
    "assets": {
-    "USDC": 28000.0
+    "USDC": 29000.0
    }
   },
   {
@@ -185,7 +185,7 @@
    }
   ]
  },
- "dydx_usdc_total": 78000.0,
+ "dydx_usdc_total": 79000.0,
  "dydx_usdc_by_wallet": {
   "Staking wallet": {
    "held": 0.0,
@@ -200,8 +200,8 @@
    "unclaimed": 240.0
   },
   "Buyback wallet": {
-   "held": 28000.0,
-   "unclaimed": 4580.0
+   "held": 29000.0,
+   "unclaimed": 4600.0
   }
  }
 }
